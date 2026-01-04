@@ -1,0 +1,44 @@
+{% extends "layout.html" %}
+{% block content %}
+    <div class="container py-5">
+        <h1 class="mb-4">Your Shopping Cart</h1>
+        {% if display_cart %}
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="card shadow">
+                        <div class="card-body">
+                            <h5 class="card-title">Cart Items</h5>
+                            <ul class="list-group list-group-flush">
+                                {% for item in display_cart %}
+                                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                                        {{ item.name }}
+                                        <span class="badge bg-primary rounded-pill">${{ item.price }}</span>
+                                    </li>
+                                {% endfor %}
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card shadow">
+                        <div class="card-body">
+                            <h5 class="card-title">Order Summary</h5>
+                            <p class="card-text"><strong>Total: ${{ total }}</strong></p>
+                            <a href="{{ url_for('main.checkout') }}" class="btn btn-custom w-100">Proceed to Checkout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="text-center">
+                <div class="card shadow">
+                    <div class="card-body">
+                        <h5 class="card-title">Your cart is empty</h5>
+                        <p class="card-text">Start shopping to add items to your cart.</p>
+                        <a href="{{ url_for('main.index') }}" class="btn btn-custom">Continue Shopping</a>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+{% endblock %}
